@@ -1,0 +1,35 @@
+# Prüft das Supabase-Schema gegen ein echtes Postgres: Migration anwenden und
+# Ranglisten, Gruppen, Plausibilitätsprüfung, RLS und Konto-Löschung durchspielen.
+name: Datenbank-Test
+
+on:
+  push:
+    paths: ['supabase/**', '.github/workflows/db-test.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v5
+      - name: Supabase-Umgebung nachbilden
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/00_supabase_stub.sql
+      - name: Migration anwenden
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/0001_init.sql
+      - name: Migration erneut anwenden (muss wiederholbar sein)
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/0001_init.sql
+      - name: Funktionstests
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/10_smoke_test.sql
