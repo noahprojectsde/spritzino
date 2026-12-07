@@ -10,6 +10,8 @@ du Supabase und optional Firebase.
    - Region: **Central EU (Frankfurt)** (wichtig für DSGVO)
    - Datenbank-Passwort sicher speichern
 2. **SQL Editor** → Inhalt von `supabase/migrations/0001_init.sql` einfügen → **Run**
+   (Das Schema wird bei jedem Push automatisch gegen Postgres 17 getestet:
+   Workflow „Datenbank-Test“, `supabase/tests/`.)
 3. **Authentication → Sign In / Providers**
    - **Allow anonymous sign-ins** aktivieren
    - **Allow manual linking** aktivieren (für „Konto sichern“ mit Google)
@@ -56,6 +58,12 @@ Ohne Firebase funktioniert alles. Prost-Nachrichten erscheinen dann nur, wenn di
    - Tabelle `drinks`, Event **Insert**, Typ **Supabase Edge Functions** → `notify`,
      HTTP-Header `x-webhook-secret: <dein WEBHOOK_SECRET>`
    - dasselbe für Tabelle `cheers`
+
+### App mit dem Server verbinden
+
+GitHub-Repo → **Settings › Secrets and variables › Actions** → `SUPABASE_URL` und
+`SUPABASE_ANON_KEY` anlegen und danach eine neue Version taggen (siehe `docs/VERTEILUNG.md`).
+Ab diesem Build zeigt der Tab „Freunde“ die Nutzernamen-Auswahl, die Ranglisten und die Gruppen.
 
 ## 3. Bauen
 
