@@ -30,4 +30,4 @@ $([Convert]::ToBase64String([IO.File]::ReadAllBytes($keystore)))
 
 Start-Process notepad.exe $out
 Start-Process 'https://github.com/noahprojectsde/spritzino/settings/secrets/actions'
-Write-Host "Werte stehen in $out – nach dem Eintragen löschen!" -ForegroundColor Yellow
+Write-Host "Werte stehen in $out - nach dem Eintragen löschen!" -ForegroundColor Yellow
