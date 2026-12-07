@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// In-App-Kurzfassung der Datenschutzerklärung. Die vollständige Fassung
-/// (docs/DATENSCHUTZ.md) muss für den Play Store öffentlich gehostet werden.
+/// In-App-Datenschutzhinweise (was lokal bleibt, was an den Server geht).
 class LegalScreen extends StatelessWidget {
   const LegalScreen({super.key});
 
