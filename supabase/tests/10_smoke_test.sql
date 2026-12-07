@@ -101,7 +101,8 @@ do $$ declare n bigint; begin
   select count(*) into n from leaderboard_global(extract(year from now())::int, 100);
   if n <> 2 then raise exception 'Globale Rangliste: % statt 2', n; end if;
   select drinking_now_count() into n;
-  if n <> 2 then raise exception 'drinking_now_count: % statt 2', n; end if;
+  -- Bob selbst zählt nicht mit, nur Alice
+  if n <> 1 then raise exception 'drinking_now_count: % statt 1', n; end if;
   select count(*) into n from friends_drinking_now() where display_name = 'Spritz-Queen';
   if n <> 1 then raise exception 'friends_drinking_now findet Alias nicht'; end if;
   if username_available('ALICE') then raise exception 'username_available ignoriert Groß/Klein'; end if;

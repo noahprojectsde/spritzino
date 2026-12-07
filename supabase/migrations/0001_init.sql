@@ -285,7 +285,10 @@ end $$;
 -- Wie viele Leute haben in den letzten 60 Minuten einen Spritz eingetragen?
 create or replace function public.drinking_now_count()
 returns bigint language sql security definer stable set search_path = public as $$
-  select count(distinct user_id) from public.drinks where drunk_at > now() - interval '60 minutes';
+  -- ohne den Aufrufer selbst: „Gerade trinken X andere“
+  select count(distinct user_id) from public.drinks
+   where drunk_at > now() - interval '60 minutes'
+     and user_id is distinct from auth.uid();
 $$;
 
 -- Gruppenmitglieder (aller meiner Gruppen), die gerade trinken
