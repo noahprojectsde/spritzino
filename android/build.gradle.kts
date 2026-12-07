@@ -18,6 +18,11 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(":app")
 }
+// Android-Lint stürzt bei Release-Builds im firebase_core-Plugin ab (Lint-Bug,
+// NoSuchMethodError im JavaDocParser). Code-Prüfung läuft über `flutter analyze`.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
