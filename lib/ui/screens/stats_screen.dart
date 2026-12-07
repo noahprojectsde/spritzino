@@ -237,7 +237,7 @@ class _StatsScreenState extends State<StatsScreen> {
             ]),
           ),
           const SizedBox(height: 16),
-          FunFactsCard(count: st.countInYear(year), title: 'Spaß-Umrechnung $year'),
+          FunFactsCard(count: st.countInYear(year), title: 'Konsum-Vergleich $year'),
           const SizedBox(height: 16),
           Card(
             child: ListTile(

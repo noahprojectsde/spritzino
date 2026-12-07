@@ -496,7 +496,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(NativeBridge.refreshWidgets());
   }
 
-  // ------------------------------------------------------------- Spaß
+  // ------------------------------------------------------------- Konsum-Vergleich
   double litres(int count) => count * settings.mlPerGlass / 1000;
   double euros(int count) => count * settings.pricePerGlass;
   int kcal(int count) => count * settings.kcalPerGlass;

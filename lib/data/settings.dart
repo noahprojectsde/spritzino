@@ -9,7 +9,7 @@ class Settings {
   static Future<Settings> load() async =>
       Settings._(await SharedPreferences.getInstance());
 
-  // Standardwerte für die Spaß-Umrechnungen
+  // Standardwerte für den Konsum-Vergleich
   static const defaultPrice = 8.50; // € pro Glas, Ø Bar/Restaurant DE 2026
   static const defaultMl = 280; // ml pro Glas inkl. Eis
   static const defaultKcal = 170; // kcal pro Glas

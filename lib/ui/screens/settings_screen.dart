@@ -188,8 +188,8 @@ class SettingsScreen extends StatelessWidget {
             },
           ),
 
-          // ------------------------------------------------ Spaß
-          header('Spaß-Umrechnung'),
+          // ------------------------------------------------ Konsum-Vergleich
+          header('Konsum-Vergleich'),
           ListTile(
             leading: const Icon(Icons.euro),
             title: const Text('Preis pro Glas'),

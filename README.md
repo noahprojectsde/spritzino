@@ -9,7 +9,7 @@ Abzeichen, Ranglisten, Freundesgruppen und Homescreen-Widget.
 |---|---|
 | Zähler | großer +1-Knopf, Rückgängig (5 s), gedrückt halten = nachtragen (bis 3 Tage), Jahres-Reset am 1.1. mit Archiv, Tagesgrenze 5 Uhr (einstellbar) |
 | Statistik | Ø pro Tag, letzte 30 Tage, Glasmengen-Graph (7 T / 30 T / 3 M / Jahr / alles / eigener Zeitraum, nach Tag, Woche oder Monat), Kalender-Heatmap, Monat, Wochentag, Uhrzeit, Jahresarchiv |
-| Spaß | Liter (280 ml), Kosten (8,50 €), Kalorien (170 kcal), mit lustigen Vergleichen, alles einstellbar |
+| Konsum-Vergleich | Liter (280 ml), Kosten (8,50 €), Kalorien (170 kcal), mit lustigen Vergleichen, alles einstellbar |
 | Gamification | Tages-Streak (3/7/14/30), Wochen-Streak (4/12/26/52), Meilensteine (1–365), 8 Spezialabzeichen, 6 Ränge |
 | Multiplayer | globale Rangliste (Jahr/ewig), Gruppen mit Einladungscode und Gruppen-Alias, „Gerade trinken X Leute“ (60 Min.), Prost-Button und Push, Plausibilitätsprüfung (max. 2 Spritz in 5 Min.) |
 | Extras | Spritz Wrapped (Story und teilbares Bild), Orte und Karte (nur lokal), CSV-Backup, Dark Mode, Widgets 1×1 und 2×2, Schnelleinstellungs-Kachel |
