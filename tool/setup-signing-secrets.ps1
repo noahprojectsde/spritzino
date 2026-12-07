@@ -1,20 +1,35 @@
 # Hinterlegt den lokalen Release-Signaturschlüssel als GitHub-Secrets für den
 # Workflow "Release APK" und startet danach einen ersten Cloud-Build.
-# Aufruf aus dem Projektordner:  powershell -ExecutionPolicy Bypass -File tool\setup-signing-secrets.ps1
+# Aufruf: powershell -ExecutionPolicy Bypass -File <Projektordner>\tool\setup-signing-secrets.ps1
 $ErrorActionPreference = 'Stop'
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
+$repo = 'noahprojectsde/spritzino'
 $keystore = Join-Path $env:USERPROFILE 'spritzino-release.jks'
 $props = Join-Path $PSScriptRoot '..\android\key.properties'
 
+function Invoke-Gh {
+  & $gh @args
+  if ($LASTEXITCODE -ne 0) { throw "gh $($args[0..1] -join ' ') ist fehlgeschlagen (Exit $LASTEXITCODE)." }
+}
+
 if (-not (Test-Path $keystore)) { throw "Keystore fehlt: $keystore" }
+if (-not (Test-Path $props)) { throw "key.properties fehlt: $props" }
+
+# Bei GitHub angemeldet? Sonst jetzt anmelden.
+& $gh auth status *> $null
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'Bei GitHub anmelden (Browser öffnet sich, Code eingeben):' -ForegroundColor Yellow
+  Invoke-Gh auth login --hostname github.com --git-protocol https --web --scopes 'repo,workflow'
+}
+
 $kv = @{}
 Get-Content $props | ForEach-Object { if ($_ -match '^([^=]+)=(.*)$') { $kv[$Matches[1]] = $Matches[2] } }
 
-& $gh secret set KEYSTORE_BASE64 --body ([Convert]::ToBase64String([IO.File]::ReadAllBytes($keystore)))
-& $gh secret set KEYSTORE_PASSWORD --body $kv['storePassword']
-& $gh secret set KEY_PASSWORD --body $kv['keyPassword']
-& $gh secret set KEY_ALIAS --body $kv['keyAlias']
-& $gh secret list
+Invoke-Gh secret set KEYSTORE_BASE64 --repo $repo --body ([Convert]::ToBase64String([IO.File]::ReadAllBytes($keystore)))
+Invoke-Gh secret set KEYSTORE_PASSWORD --repo $repo --body $kv['storePassword']
+Invoke-Gh secret set KEY_PASSWORD --repo $repo --body $kv['keyPassword']
+Invoke-Gh secret set KEY_ALIAS --repo $repo --body $kv['keyAlias']
+Invoke-Gh secret list --repo $repo
 
-& $gh workflow run release-apk.yml --ref main
-Write-Host "`nBuild gestartet: https://github.com/noahprojectsde/spritzino/actions" -ForegroundColor Green
+Invoke-Gh workflow run release-apk.yml --repo $repo --ref main
+Write-Host "`nBuild gestartet: https://github.com/$repo/actions" -ForegroundColor Green
