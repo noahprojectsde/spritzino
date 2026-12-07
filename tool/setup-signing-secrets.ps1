@@ -1,7 +1,9 @@
 # Hinterlegt den lokalen Release-Signaturschlüssel als GitHub-Secrets für den
 # Workflow "Release APK" und startet danach einen ersten Cloud-Build.
 # Aufruf: powershell -ExecutionPolicy Bypass -File <Projektordner>\tool\setup-signing-secrets.ps1
-$ErrorActionPreference = 'Stop'
+# 'Continue': in PowerShell 5.1 würde 'Stop' jede gh-Meldung auf stderr als Abbruch werten.
+# Fehler fängt Invoke-Gh über den Exit-Code ab.
+$ErrorActionPreference = 'Continue'
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
 $repo = 'noahprojectsde/spritzino'
 $keystore = Join-Path $env:USERPROFILE 'spritzino-release.jks'
@@ -16,7 +18,7 @@ if (-not (Test-Path $keystore)) { throw "Keystore fehlt: $keystore" }
 if (-not (Test-Path $props)) { throw "key.properties fehlt: $props" }
 
 # Bei GitHub angemeldet? Sonst jetzt anmelden.
-& $gh auth status *> $null
+$null = cmd /c "`"$gh`" auth status >nul 2>&1"
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'Bei GitHub anmelden (Browser öffnet sich, Code eingeben):' -ForegroundColor Yellow
   Invoke-Gh auth login --hostname github.com --git-protocol https --web --scopes 'repo,workflow'
