@@ -19,6 +19,5 @@ $$;
 
 grant usage on schema public, auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
--- Supabase gewährt standardmäßig Tabellenrechte, RLS regelt den Rest
-alter default privileges in schema public grant all on tables to anon, authenticated;
-alter default privileges in schema public grant all on sequences to anon, authenticated;
+-- Keine Default-Privileges: neue Supabase-Projekte geben Tabellen nicht automatisch frei,
+-- die Migration muss ihre Rechte selbst vergeben.

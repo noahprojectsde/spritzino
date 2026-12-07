@@ -373,6 +373,13 @@ end $$;
 -- ---------------------------------------------------------------------------
 -- Rechte
 -- ---------------------------------------------------------------------------
+-- Tabellenrechte explizit vergeben: neue Supabase-Projekte geben neue Tabellen nicht
+-- mehr automatisch für die Data API frei. RLS schränkt zusätzlich auf eigene Zeilen ein.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, delete on public.drinks to authenticated;
+grant select on public.groups, public.group_members, public.cheers to authenticated;
+
 revoke all on function public.gen_invite_code() from public, anon, authenticated;
 revoke all on function public.drinks_validate() from public, anon, authenticated;
 grant execute on function
