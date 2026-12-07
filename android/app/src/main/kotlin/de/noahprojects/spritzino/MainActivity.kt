@@ -35,6 +35,9 @@ class MainActivity : FlutterActivity() {
                             result.success(false)
                         }
                     }
+                    "appVersion" -> {
+                        result.success(packageManager.getPackageInfo(packageName, 0).versionName)
+                    }
                     "addTile" -> {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             val sbm = getSystemService(StatusBarManager::class.java)

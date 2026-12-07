@@ -26,6 +26,16 @@ class NativeBridge {
     }
   }
 
+  /// Versionsname der installierten App (z. B. „1.0.1“).
+  static Future<String?> appVersion() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      return await _ch.invokeMethod<String>('appVersion');
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<bool> addTile() async {
     if (!Platform.isAndroid) return false;
     try {

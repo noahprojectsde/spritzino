@@ -4,6 +4,7 @@ import 'package:spritzino/logic/badges.dart';
 import 'package:spritzino/logic/day_utils.dart';
 import 'package:spritzino/logic/stats.dart';
 import 'package:spritzino/services/csv_service.dart';
+import 'package:spritzino/services/update_service.dart';
 
 var _n = 0;
 Drink drinkAt(DateTime t, {int boundary = 5, String? place}) => Drink(
@@ -129,5 +130,14 @@ void main() {
     expect(back[0].drunkAt, drinks[0].drunkAt);
     expect(back[1].day, const Day(2026, 5, 1));
     expect(back[0].place, 'Isarufer, München');
+  });
+
+  test('Versionsvergleich für Update-Hinweis', () {
+    expect(UpdateService.isNewer('1.0.2', '1.0.1'), isTrue);
+    expect(UpdateService.isNewer('1.1.0', '1.0.9'), isTrue);
+    expect(UpdateService.isNewer('1.0.10', '1.0.9'), isTrue);
+    expect(UpdateService.isNewer('1.0.1', '1.0.1'), isFalse);
+    expect(UpdateService.isNewer('1.0.0', '1.0.1'), isFalse);
+    expect(UpdateService.isNewer('', '1.0.1'), isFalse);
   });
 }

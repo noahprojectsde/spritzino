@@ -501,11 +501,24 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   double euros(int count) => count * settings.pricePerGlass;
   int kcal(int count) => count * settings.kcalPerGlass;
 
-  /// Jahr, für das gerade ein Jahresrückblick angeboten wird (Dez/Jan)
+  /// Jahr, für das gerade ein Jahresrückblick verfügbar ist. Wrapped gibt es
+  /// nur im Dezember, damit es wirklich ein Rückblick aufs ganze Jahr ist.
   int? get wrappedYear {
     final now = DateTime.now();
-    if (now.month == 12 && now.day >= 1) return now.year;
-    if (now.month == 1) return now.year - 1;
-    return null;
+    return now.month == 12 ? now.year : null;
+  }
+
+  /// Ob beim App-Start das „Wrapped ist da“-Popup gezeigt werden soll
+  /// (einmal pro Jahr, nur im Dezember und nur mit Einträgen).
+  bool get shouldAnnounceWrapped {
+    final y = wrappedYear;
+    return y != null &&
+        settings.wrappedShownYear != y &&
+        stats.countInYear(y) > 0;
+  }
+
+  void markWrappedAnnounced() {
+    final y = wrappedYear;
+    if (y != null) settings.wrappedShownYear = y;
   }
 }

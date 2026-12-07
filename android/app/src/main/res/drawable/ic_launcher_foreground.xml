@@ -3,7 +3,7 @@
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="50" android:scaleX="0.8" android:scaleY="0.8">
+    <group android:pivotX="54" android:pivotY="50" android:scaleX="0.8" android:scaleY="0.8" android:translateX="-2.7" android:translateY="5.1">
         <path android:pathData="M47,46 L40,13" android:strokeColor="#0E7C86" android:strokeWidth="3.6" android:strokeLineCap="round"/>
         <path android:pathData="M34,28 L74,28 C74,50 67,62 54,62 C41,62 34,50 34,28 Z" android:fillColor="#99FFFFFF"/>
         <group>

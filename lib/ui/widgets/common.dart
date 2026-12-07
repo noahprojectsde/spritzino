@@ -241,3 +241,6 @@ class EmptyHint extends StatelessWidget {
 }
 
 const spritzOrange = SpritzColors.orange;
+
+/// „1 Tag“ / „3 Tage“ – Zahl mit passender Einzahl oder Mehrzahl.
+String plural(int n, String one, String many) => '$n ${n == 1 ? one : many}';

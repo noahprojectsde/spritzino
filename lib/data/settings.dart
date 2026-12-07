@@ -71,5 +71,11 @@ class Settings {
   int get wrappedShownYear => _p.getInt('wrappedShownYear') ?? 0;
   set wrappedShownYear(int v) => _p.setInt('wrappedShownYear', v);
 
+  /// Wann zuletzt ein Update angeboten wurde (höchstens einmal pro Tag fragen)
+  DateTime get lastUpdatePrompt =>
+      DateTime.fromMillisecondsSinceEpoch(_p.getInt('lastUpdatePrompt') ?? 0);
+  set lastUpdatePrompt(DateTime v) =>
+      _p.setInt('lastUpdatePrompt', v.millisecondsSinceEpoch);
+
   Future<void> clear() => _p.clear();
 }

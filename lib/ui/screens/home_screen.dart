@@ -9,7 +9,6 @@ import '../../logic/badges.dart';
 import '../../state/app_state.dart';
 import '../../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/fun_facts.dart';
 import '../widgets/glass_logo.dart';
 import 'history_screen.dart';
 import 'settings_screen.dart';
@@ -72,19 +71,15 @@ class HomeScreen extends StatelessWidget {
               const _LiveCard(),
             ],
             const SizedBox(height: 16),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 1.55,
+            // Zwei Kacheln pro Zeile, Höhe richtet sich nach dem Inhalt
+            // (kein Überlauf bei großer Systemschrift)
+            _TileGrid(
               children: [
                 StatTile(
                   emoji: '📈',
                   label: 'Ø pro Tag',
                   value: fmtAvg(st.avgPerDay(year)),
-                  hint: 'über ${st.daysElapsed(year)} Tage',
+                  hint: 'über ${plural(st.daysElapsed(year), 'Tag', 'Tage')}',
                 ),
                 StatTile(
                   emoji: '🗓️',
@@ -96,21 +91,20 @@ class HomeScreen extends StatelessWidget {
                   emoji: '🔥',
                   label: 'Tages-Streak',
                   value: '${st.currentDailyStreak}',
-                  hint: 'Rekord: ${st.longestDailyStreak()} Tage',
+                  hint: 'Rekord: ${plural(st.longestDailyStreak(), 'Tag', 'Tage')}',
                   accent: SpritzColors.terracotta,
                 ),
                 StatTile(
                   emoji: '📆',
                   label: 'Wochen-Streak',
                   value: '${st.currentWeeklyStreak}',
-                  hint: 'Rekord: ${st.longestWeeklyStreak()} Wochen',
+                  hint: 'Rekord: ${plural(st.longestWeeklyStreak(), 'Woche', 'Wochen')}',
                   accent: SpritzColors.sea,
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            FunFactsCard(count: count, title: 'Dein Spritz-Jahr $year'),
-            const SizedBox(height: 16),
+            // Konsum-Vergleich steht in der Statistik – Startseite bleibt schlank
+            const SizedBox(height: 20),
             Center(
               child: Text(
                 'Genieße verantwortungsvoll. Kein Alkohol am Steuer 🚗',
@@ -290,26 +284,26 @@ class _PlusButtonState extends State<PlusButton>
                   ],
                 ),
                 child: Stack(alignment: Alignment.center, children: [
-                  Positioned(
-                    top: 18,
-                    child: Container(
-                      width: 104,
-                      height: 104,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.92),
-                      ),
-                      child: SpritzGlass(size: 104, fill: fill),
+                  // Weißer Kreis genau in der Mitte, Glas und Beschriftung darin
+                  Container(
+                    width: 136,
+                    height: 136,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.94),
                     ),
-                  ),
-                  const Positioned(
-                    bottom: 14,
-                    child: Text('+1 Spritz',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 18,
-                            letterSpacing: 0.5)),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SpritzGlass(size: 84, fill: fill),
+                        const Text('+1 Spritz',
+                            style: TextStyle(
+                                color: SpritzColors.orangeDeep,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 15,
+                                letterSpacing: 0.3)),
+                      ],
+                    ),
                   ),
                   if (t > 0 && t < 1)
                     ...List.generate(6, (i) {
@@ -379,11 +373,12 @@ class _LiveCard extends StatelessWidget {
               child: Text(
                 n == null
                     ? 'Verbinde mit der Spritz-Welt …'
+                    // Zählt nur andere Nutzer, man selbst ist nie dabei
                     : n == 0
-                        ? 'Gerade trinkt niemand einen Spritz – sei der Erste!'
+                        ? 'Gerade trinkt sonst niemand einen Spritz'
                         : n == 1
-                            ? 'Gerade trinkt 1 Person einen Spritz'
-                            : 'Gerade trinken $n Leute einen Spritz',
+                            ? 'Gerade trinkt noch 1 andere Person einen Spritz'
+                            : 'Gerade trinken noch $n andere einen Spritz',
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
@@ -490,5 +485,30 @@ class _WrappedBanner extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Zweispaltiges Raster, dessen Zeilen so hoch sind wie die höchste Kachel.
+class _TileGrid extends StatelessWidget {
+  const _TileGrid({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i += 2) {
+      if (rows.isNotEmpty) rows.add(const SizedBox(height: 10));
+      rows.add(IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(child: children[i]),
+          const SizedBox(width: 10),
+          Expanded(
+              child: i + 1 < children.length
+                  ? children[i + 1]
+                  : const SizedBox()),
+        ]),
+      ));
+    }
+    return Column(children: rows);
   }
 }

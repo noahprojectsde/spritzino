@@ -433,9 +433,19 @@ class DistributionBars extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(labels[i],
-                        maxLines: 1,
-                        style: TextStyle(fontSize: 10, color: cs.onSurfaceVariant)),
+                    // Beschriftung darf breiter als der Balken sein (z. B. „21“
+                    // bei 24 schmalen Stunden-Balken), sonst wird sie abgeschnitten.
+                    SizedBox(
+                      height: 14,
+                      child: OverflowBox(
+                        maxWidth: 40,
+                        child: Text(labels[i],
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                                fontSize: 10, color: cs.onSurfaceVariant)),
+                      ),
+                    ),
                   ],
                 ),
               ),

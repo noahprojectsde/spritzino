@@ -43,11 +43,17 @@ class SpritzGlassPainter extends CustomPainter {
     canvas.scale(s);
 
     if (background) {
-      canvas.drawRect(const Rect.fromLTWH(0, 0, 108, 108),
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              const Rect.fromLTWH(0, 0, 108, 108), const Radius.circular(24)),
           Paint()..color = const Color(0xFFFFE7C2));
       canvas.drawCircle(
-          const Offset(54, 50), 34, Paint()..color = const Color(0xFFFFD27A));
+          const Offset(54, 54), 36, Paint()..color = const Color(0xFFFFD27A));
     }
+
+    // Die Zeichnung (Strohhalm oben bis Fuß unten, Glasrand bis Orangenscheibe)
+    // reicht von x 34–80.7 und y 13–84.2: auf die Mitte (54/54) schieben.
+    canvas.translate(-3.35, 5.4);
 
     final stroke = Paint()
       ..color = outline

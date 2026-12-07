@@ -6,9 +6,11 @@ import '../../config.dart';
 import '../../data/settings.dart';
 import '../../services/csv_service.dart';
 import '../../services/native_bridge.dart';
+import '../../services/update_service.dart';
 import '../../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/glass_logo.dart';
+import '../widgets/startup_dialogs.dart';
 import 'legal_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -108,7 +110,7 @@ class SettingsScreen extends StatelessWidget {
                 title: const Text('Jetzt synchronisieren'),
                 subtitle: Text(s.lastSyncError ??
                     (s.rejectedCount > 0
-                        ? '${s.rejectedCount} Einträge zählen nur lokal (Plausibilitätsprüfung)'
+                        ? '${s.rejectedCount == 1 ? '1 Eintrag zählt' : '${s.rejectedCount} Einträge zählen'} nur lokal (Plausibilitätsprüfung)'
                         : 'Alles aktuell')),
                 onTap: () async {
                   await s.syncNow();
@@ -307,7 +309,7 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.upload_file),
             title: const Text('Backup exportieren (CSV)'),
-            subtitle: Text('${s.drinks.length} Einträge'),
+            subtitle: Text(plural(s.drinks.length, 'Eintrag', 'Einträge')),
             onTap: () => CsvService.share(s.drinks),
           ),
           ListTile(
@@ -319,7 +321,7 @@ class SettingsScreen extends StatelessWidget {
                 final text = await CsvService.pick();
                 if (text == null) return;
                 final n = await s.importCsv(text);
-                if (context.mounted) showSnack(context, '$n Einträge importiert');
+                if (context.mounted) showSnack(context, '${plural(n, 'Eintrag', 'Einträge')} importiert');
               } catch (e) {
                 if (context.mounted) showSnack(context, 'Import fehlgeschlagen: $e');
               }
@@ -358,9 +360,26 @@ class SettingsScreen extends StatelessWidget {
                 mode: LaunchMode.externalApplication),
           ),
           ListTile(
+            leading: const Icon(Icons.system_update_outlined),
+            title: const Text('Nach Updates suchen'),
+            onTap: () async {
+              final u = await UpdateService.check();
+              if (!context.mounted) return;
+              if (u != null) {
+                await showUpdateDialog(context, u);
+              } else {
+                showSnack(context, 'Du hast die neueste Version 🍊');
+              }
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.info_outline),
             title: const Text(AppConfig.appName),
-            subtitle: const Text('${AppConfig.tagline} · Version 1.0.0'),
+            subtitle: FutureBuilder<String?>(
+              future: NativeBridge.appVersion(),
+              builder: (_, v) => Text(
+                  '${AppConfig.tagline} · Version ${v.data ?? '–'}'),
+            ),
             onTap: () => showLicensePage(
               context: context,
               applicationName: AppConfig.appName,

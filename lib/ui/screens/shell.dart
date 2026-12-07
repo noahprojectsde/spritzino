@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../logic/badges.dart' as b;
 import '../../state/app_state.dart';
 import '../widgets/common.dart';
+import '../widgets/startup_dialogs.dart';
 import 'badges_screen.dart';
 import 'home_screen.dart';
 import 'social_screen.dart';
@@ -27,6 +28,9 @@ class _ShellState extends State<Shell> {
   void initState() {
     super.initState();
     _sub = context.read<AppState>().events.listen(_onEvent);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) runStartupDialogs(context);
+    });
   }
 
   @override

@@ -180,12 +180,13 @@ class _StatsScreenState extends State<StatsScreen> {
               onChanged: (v) => setState(() => _year = v),
             ),
             const Spacer(),
-            TextButton.icon(
-              icon: const Text('🎁'),
-              label: const Text('Wrapped'),
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => WrappedScreen(year: year))),
-            ),
+            if (s.wrappedYear == year)
+              TextButton.icon(
+                icon: const Text('🎁'),
+                label: const Text('Wrapped'),
+                onPressed: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => WrappedScreen(year: year))),
+              ),
           ]),
           const SizedBox(height: 6),
           SectionCard(
@@ -229,7 +230,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   leading: CircleAvatar(child: Text('${y % 100}')),
                   title: Text('$y'),
                   subtitle: Text(
-                      'Ø ${fmtAvg(st.avgPerDay(y))} pro Tag · längste Streak ${st.longestDailyStreak(y)} Tage'),
+                      'Ø ${fmtAvg(st.avgPerDay(y))} pro Tag · längste Streak ${plural(st.longestDailyStreak(y), 'Tag', 'Tage')}'),
                   trailing: Text('${st.countInYear(y)}',
                       style: Theme.of(context).textTheme.headlineSmall),
                   onTap: () => setState(() => _year = y),

@@ -120,7 +120,7 @@ class _WrappedScreenState extends State<WrappedScreen> {
         _huge('${st.longestDailyStreak(y)}'),
         _big('Tage am Stück 🔥'),
         const SizedBox(height: 16),
-        _small('Längste Wochen-Streak: ${st.longestWeeklyStreak(y)} Wochen'),
+        _small('Längste Wochen-Streak: ${plural(st.longestWeeklyStreak(y), 'Woche', 'Wochen')}'),
         const SizedBox(height: 24),
         _big('${badges.length} Abzeichen'),
         Wrap(
