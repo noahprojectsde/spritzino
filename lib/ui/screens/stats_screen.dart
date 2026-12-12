@@ -88,7 +88,9 @@ class _StatsScreenState extends State<StatsScreen> {
             : '${b.start.day}.${b.start.month}.',
         Grouping.week => 'KW${isoWeek(b.start)}',
         Grouping.month =>
-          DateFormat('MMM yy', 'de_DE').format(b.start.asLocalDate),
+          b.start.year == DateTime.now().year
+              ? DateFormat('MMM', 'de_DE').format(b.start.asLocalDate)
+              : DateFormat('MMM yy', 'de_DE').format(b.start.asLocalDate),
       };
 
   String _describe(Bucket b, Grouping g) => switch (g) {

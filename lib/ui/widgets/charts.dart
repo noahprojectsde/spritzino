@@ -200,7 +200,16 @@ class _GlassBarsPainter extends CustomPainter {
           ..color = grid
           ..strokeWidth = 1);
 
-    final labelEvery = math.max(1, (28 / barW).ceil());
+    // Beschriftungen nur so dicht setzen, dass sie sich nicht überlappen.
+    var maxLabelW = 0.0;
+    for (final l in labels) {
+      final tp = TextPainter(
+          text: TextSpan(text: l, style: const TextStyle(fontSize: 10)),
+          textDirection: TextDirection.ltr)
+        ..layout();
+      maxLabelW = math.max(maxLabelW, tp.width);
+    }
+    final labelEvery = math.max(1, ((maxLabelW + 6) / barW).ceil());
     for (var i = 0; i < buckets.length; i++) {
       final b = buckets[i];
       final x = i * barW + (barW - iconW) / 2;
@@ -227,7 +236,10 @@ class _GlassBarsPainter extends CustomPainter {
         _text(canvas, '${b.count}', Offset(i * barW + barW / 2, y + iconH * 0.92 - 14),
             isSel ? highlight : textColor, 11, bold: true);
       }
-      if (i % labelEvery == 0 || isSel) {
+      // Ausgewählter Balken: Beschriftung nur, wenn sie keine reguläre verdeckt.
+      final r = i % labelEvery;
+      final gap = math.min(r, labelEvery - r) * barW;
+      if (r == 0 || (isSel && gap >= maxLabelW + 6)) {
         _text(canvas, labels[i], Offset(i * barW + barW / 2, chartBottom + 4),
             isSel ? highlight : textColor, 10);
       }
